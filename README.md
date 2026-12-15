@@ -89,13 +89,14 @@ export default { ...markdown, ignores: [...markdown.ignores, 'generated/**'] };
 
 ## Publishing a release
 
-After pushing `.github/workflows/publish.yml`, run this once with npm 11.15+ and an npm account with 2FA and access to `@nickwelsh`:
+The npm trusted publisher for `nickwelsh/tooling` uses `publish.yml` with **stage publish** permission only. Keep direct publishing disabled. GitHub Actions authenticates with OIDC and needs no npm token.
+
+Publish a [GitHub release](https://github.com/nickwelsh/tooling/releases/new) with a new tag such as `v0.1.0`. The workflow takes the version from the tag in CI only, runs the tests, and stages the package on npm. GitHub prereleases and tags like `v0.2.0-beta.1` use `next` instead of `latest`. Drafts and tag pushes alone do not stage a package.
+
+The package stays private until a maintainer reviews and approves the staged version with 2FA. From a signed-in npm CLI, use the stage ID from the list:
 
 ```sh
-npx setup-npm-trusted-publish@2.3.1 @nickwelsh/tooling --ephemeral-auth \
-  --github.repo nickwelsh/tooling --github.file publish.yml --access public
+npm stage list @nickwelsh/tooling
+npm stage view <stage-id>
+npm stage approve <stage-id>
 ```
-
-Approve npm's browser prompts. This publishes a public `0.0.0` placeholder if needed and authorizes `publish.yml` to publish via OIDC. No npm token is needed in GitHub. The placeholder remains in the version history.
-
-Publish a [GitHub release](https://github.com/nickwelsh/tooling/releases/new) with a new tag such as `v0.1.0`. The workflow takes the version from the tag in CI only, runs the tests, and publishes to npm. GitHub prereleases and tags like `v0.2.0-beta.1` use `next` instead of `latest`. Drafts and tag pushes alone do not publish.
