@@ -1,0 +1,58 @@
+{
+  "name": "@nickwelsh/tooling",
+  "version": "0.1.0",
+  "description": "Shared TypeScript, Vite+, Stylelint and markdownlint presets for Node and React projects",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nickwelsh/tooling.git"
+  },
+  "files": [
+    "dist",
+    "tsconfig"
+  ],
+  "type": "module",
+  "exports": {
+    "./tsconfig/base.json": "./tsconfig/base.json",
+    "./tsconfig/node.json": "./tsconfig/node.json",
+    "./tsconfig/react.json": "./tsconfig/react.json",
+    "./vite/node": "./dist/node.js",
+    "./vite/react": "./dist/react.js",
+    "./stylelint": "./dist/stylelint.js",
+    "./markdownlint": "./dist/markdownlint.js"
+  },
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepack": "npm run build",
+    "test": "npm run build && node --test"
+  },
+  "dependencies": {
+    "@dreamsicle.io/stylelint-config-tailwindcss": "^1.3.2",
+    "@html-eslint/eslint-plugin-react": "^0.70.0",
+    "@svgr/core": "^8.1.0",
+    "@svgr/plugin-jsx": "^8.1.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint-plugin-compat": "^7.0.2",
+    "eslint-plugin-no-only-tests": "^3.4.0",
+    "eslint-plugin-no-use-extend-native": "^0.7.3",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-regexp": "^3.3.3",
+    "oxc-transform-react": "^0.156.0",
+    "stylelint-config-standard": "^41.1.0",
+    "unplugin-auto-import": "^21.1.0",
+    "unplugin-icons": "^24.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "markdownlint-cli2": "^0.24.2",
+    "stylelint": "^18.2.0",
+    "typescript": "^7.0.2",
+    "vite-plus": "^1.10.0"
+  },
+  "peerDependencies": {
+    "vite-plus": "^1.10.0"
+  }
+}
