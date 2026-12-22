@@ -63,6 +63,30 @@ export default reactConfig({
 });
 ```
 
+### Customize React plugins
+
+`reactConfig` accepts the native options for `icons`, `autoImport`, `react` and `tailwind`. Omit an option to keep its defaults or pass `false` to disable that plugin. Use `plugins` for additional Vite plugins.
+
+For local SVGs, install `unplugin-icons` as a dev dependency to import its filesystem loader. This example makes `src/icons/logo.svg` available as `<IconLocalLogo />` without an import:
+
+```ts
+import reactConfig from '@nickwelsh/tooling/vite/react';
+import { FileSystemIconLoader as fileSystemIconLoader } from 'unplugin-icons/loaders';
+
+export default reactConfig({
+  icons: {
+    customCollections: { local: fileSystemIconLoader('./src/icons') },
+  },
+  autoImport: { dirs: ['./src/hooks'] },
+  react: { compiler: false },
+  tailwind: { optimize: { minify: false } },
+});
+```
+
+Custom collections work alongside Iconify. `autoImport.imports` adds to the default hooks, and custom resolvers run before the icon resolver. `icons: false` removes icon resolution but keeps hook imports. With `autoImport: false`, you can still import icons explicitly from `~icons/local/logo.jsx`.
+
+`react: { compiler: false }` keeps the React plugin without React Compiler. `react: false` removes the plugin but keeps React lint rules. `tailwind: false` also turns off the preset's Tailwind class sorting.
+
 ## Stylelint and Markdown
 
 Install the CLIs you use with `npm install -D stylelint markdownlint-cli2`.
